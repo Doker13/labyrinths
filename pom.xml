@@ -647,7 +647,7 @@
                         </manifest>
                     </archive>
 
-                    <finalName>app</finalName>
+                    <finalName>project-1.0</finalName>
                     <appendAssemblyId>false</appendAssemblyId>
                 </configuration>
 
