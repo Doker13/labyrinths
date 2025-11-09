@@ -1,6 +1,6 @@
-package academy.maze;
+package academy.maze.generator;
 
-import academy.maze.dto.Maze;
+import academy.maze.model.Maze;
 
 /** Генератор лабиринта */
 public interface Generator {
