@@ -1,1 +1,1 @@
-Invalid point format: 11, expected format: x,y
+Unable to solve maze: Invalid coordinate format. Expected format: x,y
