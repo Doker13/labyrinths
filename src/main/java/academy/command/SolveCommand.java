@@ -126,10 +126,8 @@ public class SolveCommand implements Runnable {
                 System.out.println("File saved: " + outputFile);
             } catch (IOException e) {
                 System.err.println("Error saving to file: " + e.getMessage());
-                return;
             } catch (IllegalArgumentException e) {
                 System.err.println("Bad filename: " + e.getMessage());
-                return;
             }
         }
     }

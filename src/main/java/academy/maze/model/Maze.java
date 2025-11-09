@@ -46,10 +46,8 @@ public final class Maze {
         List<Point> possibleWalls = new ArrayList<>();
         for (int row = 1; row < copiedMaze.height - 1; row++) {
             for (int col = 1; col < copiedMaze.width - 1; col++) {
-                if (copiedMaze.getCell(row, col) == CellType.WALL) {
-                    if (hasValidNeighbours(row, col, copiedMaze)) {
-                        possibleWalls.add(new Point(row, col));
-                    }
+                if (copiedMaze.getCell(row, col) == CellType.WALL && hasValidNeighbours(row, col, copiedMaze)) {
+                    possibleWalls.add(new Point(row, col));
                 }
             }
         }
@@ -131,10 +129,9 @@ public final class Maze {
             for (int c = col - 1; c <= col + 1; c++) {
                 if (r == row && c == col) continue;
 
-                if (r >= 0 && r < height && c >= 0 && c < width) {
-                    if (getCell(r, c) == CellType.WALL) {
-                        toRemove.add(new Point(r, c));
-                    }
+                // Combined the nested if statements
+                if (r >= 0 && r < height && c >= 0 && c < width && getCell(r, c) == CellType.WALL) {
+                    toRemove.add(new Point(r, c));
                 }
             }
         }

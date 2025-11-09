@@ -27,7 +27,7 @@ public abstract class AbstractSolver implements Solver {
     protected boolean isInBounds(Maze maze, Point cell) {
         int x = cell.x();
         int y = cell.y();
-        return (x >= 0 && x < maze.getHeight()) && (y >= 0 && y < maze.getWidth());
+        return x >= 0 && x < maze.getHeight() && y >= 0 && y < maze.getWidth();
     }
 
     /**

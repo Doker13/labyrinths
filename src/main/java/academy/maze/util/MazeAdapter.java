@@ -135,7 +135,7 @@ public class MazeAdapter {
                 throw new IllegalArgumentException("Path intersects a wall at: " + p.x() + ", " + p.y());
             }
 
-            char mark = (index == 0) ? PATH_BEGIN : (index == size - 1 ? PATH_END : PATH);
+            char mark = index == 0 ? PATH_BEGIN : index == size - 1 ? PATH_END : PATH;
 
             grid[p.x()][p.y()] = mark;
             index++;
