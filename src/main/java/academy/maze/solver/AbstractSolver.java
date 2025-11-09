@@ -4,12 +4,12 @@ import academy.maze.model.CellType;
 import academy.maze.model.Maze;
 import academy.maze.model.Path;
 import academy.maze.model.Point;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Stack;
 
 /**
  * Абстрактный класс {@code AbstractSolver} реализует общие методы для решения лабиринтов. Этот класс предоставляет
@@ -105,7 +105,7 @@ public abstract class AbstractSolver implements Solver {
             return Optional.empty();
         }
 
-        Stack<Point> stack = new Stack<>();
+        Deque<Point> stack = new ArrayDeque<>();
         Point current = end;
 
         while (current != null && !current.equals(start)) {
@@ -113,8 +113,6 @@ public abstract class AbstractSolver implements Solver {
             current = cameFrom.get(current);
         }
         stack.push(start);
-
-        Collections.reverse(stack);
         return Optional.of(new Path(stack));
     }
 

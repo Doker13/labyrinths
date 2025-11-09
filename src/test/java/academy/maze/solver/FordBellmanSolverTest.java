@@ -13,6 +13,7 @@ import academy.maze.util.MazeIO;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -187,8 +188,13 @@ public class FordBellmanSolverTest {
         cameFrom.put(end, mid);
 
         Optional<academy.maze.model.Path> path = solverImpl.reconstructPath(cameFrom, start, end);
+
         assertTrue(path.isPresent());
-        assertEquals(List.of(start, mid, end), path.get().points());
+
+        List<Point> expected = List.of(start, mid, end);
+        List<Point> actual = new ArrayList<>(path.get().points());
+
+        assertEquals(expected, actual);
     }
 
     @Test

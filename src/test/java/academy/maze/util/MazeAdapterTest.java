@@ -9,7 +9,8 @@ import academy.maze.model.CellType;
 import academy.maze.model.Maze;
 import academy.maze.model.Path;
 import academy.maze.model.Point;
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -48,7 +49,7 @@ class MazeAdapterTest {
         maze.setCell(1, 1, CellType.ROAD);
         maze.setCell(1, 2, CellType.ROAD);
 
-        Stack<Point> pathPoints = new Stack<>();
+        Deque<Point> pathPoints = new ArrayDeque<>();
         pathPoints.add(new Point(1, 1));
         pathPoints.add(new Point(1, 2));
 
@@ -66,7 +67,7 @@ class MazeAdapterTest {
         maze.setCell(1, 1, CellType.ROAD);
         maze.setCell(1, 2, CellType.ROAD);
 
-        Stack<Point> pathPoints = new Stack<>();
+        Deque<Point> pathPoints = new ArrayDeque<>();
         pathPoints.add(new Point(1, 1));
         pathPoints.add(new Point(1, 2));
 
@@ -83,7 +84,7 @@ class MazeAdapterTest {
         Maze maze = new Maze(3, 3);
         maze.setCell(1, 1, CellType.ROAD);
 
-        Path emptyPath = new Path(new Stack<>());
+        Path emptyPath = new Path(new ArrayDeque<>());
         String ascii = MazeAdapter.mazeToAscii(maze, emptyPath);
 
         assertFalse(ascii.contains("O"));
@@ -94,8 +95,8 @@ class MazeAdapterTest {
     @DisplayName("Путь пересекает стену — выбрасывается исключение")
     void testPathIntersectsWall() {
         Maze maze = new Maze(3, 3);
-        Stack<Point> points = new Stack<>();
-        points.add(new Point(1, 1)); // это стена
+        Deque<Point> points = new ArrayDeque<>();
+        points.add(new Point(1, 1));
         Path path = new Path(points);
 
         assertThrows(IllegalArgumentException.class, () -> MazeAdapter.mazeToAscii(maze, path));

@@ -4,7 +4,7 @@ import academy.maze.model.CellType;
 import academy.maze.model.Maze;
 import academy.maze.model.Path;
 import academy.maze.model.Point;
-import java.util.Stack;
+import java.util.Deque;
 
 /**
  * Адаптер для преобразования лабиринта между различными представлениями (ASCII, Unicode). Предоставляет методы для
@@ -125,14 +125,20 @@ public class MazeAdapter {
 
         if (path == null || path.points().isEmpty()) return matrixToString(grid);
 
-        Stack<Point> points = path.points();
+        Deque<Point> points = path.points();
 
-        for (int i = 0; i < points.size(); i++) {
-            Point p = points.get(i);
-            if (maze.getCell(p.x(), p.y()) == CellType.WALL)
+        int index = 0;
+        int size = points.size();
+
+        for (Point p : points) {
+            if (maze.getCell(p.x(), p.y()) == CellType.WALL) {
                 throw new IllegalArgumentException("Path intersects a wall at: " + p.x() + ", " + p.y());
-            char mark = (i == 0) ? PATH_BEGIN : (i == points.size() - 1 ? PATH_END : PATH);
+            }
+
+            char mark = (index == 0) ? PATH_BEGIN : (index == size - 1 ? PATH_END : PATH);
+
             grid[p.x()][p.y()] = mark;
+            index++;
         }
 
         return matrixToString(grid);

@@ -3,9 +3,9 @@ package academy.maze.generator;
 import academy.maze.model.Maze;
 import academy.maze.model.Path;
 import academy.maze.model.Point;
+import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Random;
-import java.util.Stack;
 
 /**
  * Класс {@code DFSGenerator} реализует генератор лабиринта с использованием алгоритма поиска в глубину (DFS).
@@ -35,7 +35,7 @@ public class DFSGenerator extends AbstractGenerator {
         Maze maze = new Maze(height, width);
         boolean[][] visited = new boolean[height][width];
         Point start = getRandomStartPoint(width, height);
-        Path path = new Path(new Stack<>());
+        Path path = new Path(new ArrayDeque<>());
         path.points().push(start);
         visited[start.x()][start.y()] = true;
         maze.setCell(start.x(), start.y(), getPassageType());
@@ -54,6 +54,7 @@ public class DFSGenerator extends AbstractGenerator {
      */
     private void handleCell(Maze maze, boolean[][] visited, Path path) {
         Point current = path.points().peek();
+        assert current != null;
         List<Point> unvisitedNeighbors = getUnvisitedNeighbors(maze, current, visited);
         if (!unvisitedNeighbors.isEmpty()) {
             Point next = getRandomNeighbor(unvisitedNeighbors);
