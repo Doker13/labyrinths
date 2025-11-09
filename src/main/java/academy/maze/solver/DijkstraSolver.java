@@ -13,9 +13,8 @@ import java.util.PriorityQueue;
 import java.util.Set;
 
 /**
- * Реализация решателя лабиринта с использованием алгоритма Дейкстры.
- * Алгоритм Дейкстры используется для нахождения кратчайшего пути от начальной точки до конечной
- * с учетом всех возможных путей, без использования эвристики.
+ * Реализация решателя лабиринта с использованием алгоритма Дейкстры. Алгоритм Дейкстры используется для нахождения
+ * кратчайшего пути от начальной точки до конечной с учетом всех возможных путей, без использования эвристики.
  */
 public class DijkstraSolver extends AbstractSolver {
 
@@ -57,8 +56,8 @@ public class DijkstraSolver extends AbstractSolver {
     }
 
     /**
-     * Обрабатывает текущую клетку и обновляет ее соседей с использованием алгоритма Дейкстры.
-     * Расслабляет ребра и добавляет обновленные клетки в очередь с приоритетом.
+     * Обрабатывает текущую клетку и обновляет ее соседей с использованием алгоритма Дейкстры. Расслабляет ребра и
+     * добавляет обновленные клетки в очередь с приоритетом.
      *
      * @param maze лабиринт
      * @param end конечная точка
@@ -69,13 +68,14 @@ public class DijkstraSolver extends AbstractSolver {
      * @param cell текущая клетка для обработки
      * @return {@code true}, если путь найден, иначе {@code false}
      */
-    private boolean handleNode(Maze maze,
-                               Point end,
-                               PriorityQueue<Node> queue,
-                               Map<Point, Integer> distance,
-                               Map<Point, Point> cameFrom,
-                               Set<Point> visited,
-                               Point cell) {
+    private boolean handleNode(
+            Maze maze,
+            Point end,
+            PriorityQueue<Node> queue,
+            Map<Point, Integer> distance,
+            Map<Point, Point> cameFrom,
+            Set<Point> visited,
+            Point cell) {
 
         if (cell.equals(end)) return true;
 
@@ -90,8 +90,8 @@ public class DijkstraSolver extends AbstractSolver {
     }
 
     /**
-     * Инициализирует начальные значения для алгоритма Дейкстры.
-     * Устанавливает расстояние для начальной клетки и добавляет ее в очередь с приоритетом.
+     * Инициализирует начальные значения для алгоритма Дейкстры. Устанавливает расстояние для начальной клетки и
+     * добавляет ее в очередь с приоритетом.
      *
      * @param start стартовая точка
      * @param queue очередь с приоритетом
@@ -101,5 +101,4 @@ public class DijkstraSolver extends AbstractSolver {
         distance.put(start, 0);
         queue.add(new Node(start, 0));
     }
-
 }

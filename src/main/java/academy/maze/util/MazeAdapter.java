@@ -7,10 +7,9 @@ import academy.maze.model.Point;
 import java.util.Stack;
 
 /**
- * Адаптер для преобразования лабиринта между различными представлениями (ASCII, Unicode).
- * Предоставляет методы для преобразования лабиринтов в строковые представления
- * в формате ASCII и Unicode, а также для восстановления лабиринта из строкового
- * представления в эти форматы.
+ * Адаптер для преобразования лабиринта между различными представлениями (ASCII, Unicode). Предоставляет методы для
+ * преобразования лабиринтов в строковые представления в формате ASCII и Unicode, а также для восстановления лабиринта
+ * из строкового представления в эти форматы.
  */
 public class MazeAdapter {
 
@@ -79,11 +78,7 @@ public class MazeAdapter {
      * @param coinChar символ для монеты
      * @return двумерный массив символов, представляющий лабиринт
      */
-    private static char[][] getGridFromMaze(Maze maze,
-                                            char wallChar,
-                                            char roadChar,
-                                            char swampChar,
-                                            char coinChar) {
+    private static char[][] getGridFromMaze(Maze maze, char wallChar, char roadChar, char swampChar, char coinChar) {
         char[][] grid = new char[maze.getHeight()][maze.getWidth()];
         for (int r = 0; r < maze.getHeight(); r++) {
             for (int c = 0; c < maze.getWidth(); c++) {
@@ -108,11 +103,7 @@ public class MazeAdapter {
      * @param coinChar символ для монеты
      * @return строковое представление лабиринта
      */
-    private static String getStringFromMaze(Maze maze,
-                                            char wallChar,
-                                            char roadChar,
-                                            char swampChar,
-                                            char coinChar) {
+    private static String getStringFromMaze(Maze maze, char wallChar, char roadChar, char swampChar, char coinChar) {
         char[][] grid = getGridFromMaze(maze, wallChar, roadChar, swampChar, coinChar);
         return matrixToString(grid);
     }
@@ -128,16 +119,11 @@ public class MazeAdapter {
      * @param coinChar символ для монеты
      * @return строковое представление лабиринта с путём
      */
-    private static String getStringFromMazeWithPath(Maze maze,
-                                                    Path path,
-                                                    char wallChar,
-                                                    char roadChar,
-                                                    char swampChar,
-                                                    char coinChar) {
+    private static String getStringFromMazeWithPath(
+            Maze maze, Path path, char wallChar, char roadChar, char swampChar, char coinChar) {
         char[][] grid = getGridFromMaze(maze, wallChar, roadChar, swampChar, coinChar);
 
-        if (path == null || path.points().isEmpty())
-            return matrixToString(grid);
+        if (path == null || path.points().isEmpty()) return matrixToString(grid);
 
         Stack<Point> points = path.points();
 
@@ -200,14 +186,15 @@ public class MazeAdapter {
      * @param pathEndChar символ для конечной точки пути
      * @return лабиринт, полученный из строки
      */
-    private static Maze getMazeFromString(String str,
-                                          char wallChar,
-                                          char roadChar,
-                                          char swampChar,
-                                          char coinChar,
-                                          char pathChar,
-                                          char pathBeginChar,
-                                          char pathEndChar) {
+    private static Maze getMazeFromString(
+            String str,
+            char wallChar,
+            char roadChar,
+            char swampChar,
+            char coinChar,
+            char pathChar,
+            char pathBeginChar,
+            char pathEndChar) {
         String[] rows = str.strip().split("\n");
         int height = rows.length;
         int width = rows[0].length();

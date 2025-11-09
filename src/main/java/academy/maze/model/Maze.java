@@ -1,13 +1,10 @@
 package academy.maze.model;
 
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Класс {@code Maze} представляет лабиринт, содержащий сетку ячеек.
- */
+/** Класс {@code Maze} представляет лабиринт, содержащий сетку ячеек. */
 public final class Maze {
     private final int height;
     private final int width;
@@ -17,7 +14,7 @@ public final class Maze {
      * Создает лабиринт заданной высоты и ширины и инициализирует его.
      *
      * @param height высота лабиринта
-     * @param width  ширина лабиринта
+     * @param width ширина лабиринта
      */
     public Maze(int height, int width) {
         this.height = height;
@@ -26,9 +23,7 @@ public final class Maze {
         initializeMaze();
     }
 
-    /**
-     * Инициализирует лабиринт, заполняя его стенами.
-     */
+    /** Инициализирует лабиринт, заполняя его стенами. */
     private void initializeMaze() {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
@@ -37,12 +32,11 @@ public final class Maze {
         }
     }
 
-
     /**
      * Прорубает случайные стены в лабиринте и возвращает измененную копию.
      *
-     * @param random   объект SecureRandom для случайных чисел
-     * @param numCuts  количество стен, которые нужно прорубить
+     * @param random объект SecureRandom для случайных чисел
+     * @param numCuts количество стен, которые нужно прорубить
      * @return измененная копия лабиринта
      * @throws IllegalStateException если не удается прорубить стену
      */
@@ -86,8 +80,8 @@ public final class Maze {
     }
 
     /**
-     * Проверяет, является ли стена подходящей для прорезания.
-     * Стена не должна иметь одного соседа или образовывать угол с соседями.
+     * Проверяет, является ли стена подходящей для прорезания. Стена не должна иметь одного соседа или образовывать угол
+     * с соседями.
      *
      * @param row строка ячейки
      * @param col столбец ячейки
@@ -127,8 +121,8 @@ public final class Maze {
      * Удаляет из списка стен те, которые находятся рядом с указанной стеной.
      *
      * @param possibleWalls список возможных стен для прорубания
-     * @param row           строка прорезаемой стены
-     * @param col           столбец прорезаемой стены
+     * @param row строка прорезаемой стены
+     * @param col столбец прорезаемой стены
      */
     private void removeAdjacentWalls(List<Point> possibleWalls, int row, int col) {
         List<Point> toRemove = new ArrayList<>();
@@ -177,8 +171,8 @@ public final class Maze {
     /**
      * Устанавливает тип поверхности для ячейки по заданным координатам.
      *
-     * @param row  строка ячейки
-     * @param col  столбец ячейки
+     * @param row строка ячейки
+     * @param col столбец ячейки
      * @param type тип поверхности
      */
     public void setCell(int row, int col, CellType type) {

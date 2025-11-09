@@ -1,5 +1,10 @@
 package academy.maze.solver;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import academy.maze.model.CellType;
 import academy.maze.model.Maze;
 import academy.maze.model.Point;
@@ -16,10 +21,6 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 public class AStarSolverTest {
 
@@ -34,7 +35,9 @@ public class AStarSolverTest {
         String resourcePath = "solve_cases";
 
         try {
-            Path baseDirPath = Paths.get(Objects.requireNonNull(AStarSolverTest.class.getClassLoader().getResource(resourcePath)).toURI());
+            Path baseDirPath = Paths.get(Objects.requireNonNull(
+                            AStarSolverTest.class.getClassLoader().getResource(resourcePath))
+                    .toURI());
 
             Path solvedDirPath = baseDirPath.resolve("solved");
             if (Files.exists(solvedDirPath) && Files.isDirectory(solvedDirPath)) {

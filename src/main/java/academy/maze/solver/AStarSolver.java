@@ -13,9 +13,8 @@ import java.util.PriorityQueue;
 import java.util.Set;
 
 /**
- * Реализация решателя лабиринта с использованием алгоритма A*.
- * Алгоритм A* комбинирует поиск в ширину и эвристическое расстояние, чтобы найти кратчайший путь
- * от начальной точки до конечной с учетом стоимости пути.
+ * Реализация решателя лабиринта с использованием алгоритма A*. Алгоритм A* комбинирует поиск в ширину и эвристическое
+ * расстояние, чтобы найти кратчайший путь от начальной точки до конечной с учетом стоимости пути.
  */
 public class AStarSolver extends AbstractSolver {
 
@@ -58,8 +57,8 @@ public class AStarSolver extends AbstractSolver {
     }
 
     /**
-     * Обрабатывает текущую клетку и обновляет при необходимости соседние клетки.
-     * Добавляет их в очередь с приоритетом и обновляет стоимость пути.
+     * Обрабатывает текущую клетку и обновляет при необходимости соседние клетки. Добавляет их в очередь с приоритетом и
+     * обновляет стоимость пути.
      *
      * @param maze лабиринт
      * @param queue очередь с приоритетом
@@ -70,14 +69,15 @@ public class AStarSolver extends AbstractSolver {
      * @param cell текущая клетка для обработки
      * @param end конечная точка
      */
-    private void handleNode(Maze maze,
-                            PriorityQueue<Node> queue,
-                            Map<Point, Integer> gScore,
-                            Map<Point, Integer> fScore,
-                            Map<Point, Point> cameFrom,
-                            Set<Point> visited,
-                            Point cell,
-                            Point end) {
+    private void handleNode(
+            Maze maze,
+            PriorityQueue<Node> queue,
+            Map<Point, Integer> gScore,
+            Map<Point, Integer> fScore,
+            Map<Point, Point> cameFrom,
+            Set<Point> visited,
+            Point cell,
+            Point end) {
 
         for (Point neighbor : getNeighbors(maze, cell)) {
             if (visited.contains(neighbor)) continue;
@@ -94,8 +94,8 @@ public class AStarSolver extends AbstractSolver {
     }
 
     /**
-     * Инициализирует начальные значения для алгоритма.
-     * Устанавливает стоимость для начальной клетки и добавляет ее в очередь.
+     * Инициализирует начальные значения для алгоритма. Устанавливает стоимость для начальной клетки и добавляет ее в
+     * очередь.
      *
      * @param start стартовая точка
      * @param end конечная точка
@@ -103,11 +103,8 @@ public class AStarSolver extends AbstractSolver {
      * @param fScore карта для хранения эвристической стоимости пути
      * @param queue очередь с приоритетом
      */
-    private void initialize(Point start,
-                            Point end,
-                            Map<Point, Integer> gScore,
-                            Map<Point, Integer> fScore,
-                            PriorityQueue<Node> queue) {
+    private void initialize(
+            Point start, Point end, Map<Point, Integer> gScore, Map<Point, Integer> fScore, PriorityQueue<Node> queue) {
         gScore.put(start, 0);
         fScore.put(start, (int) heuristic(start, end));
         queue.add(new Node(start, fScore.get(start)));

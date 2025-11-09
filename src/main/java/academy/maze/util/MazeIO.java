@@ -8,15 +8,14 @@ import java.nio.file.Paths;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Утилита для ввода-вывода лабиринта.
- * Предоставляет методы для чтения лабиринта из файла, сохранения лабиринта в файл,
+ * Утилита для ввода-вывода лабиринта. Предоставляет методы для чтения лабиринта из файла, сохранения лабиринта в файл,
  * а также для отображения лабиринта на экране.
  */
 public class MazeIO {
 
-    private final static String RESET = "\u001B[0m";
-    private final static String GREEN = "\u001B[32m";
-    private final static String YELLOW = "\u001B[33m";
+    private static final String RESET = "\u001B[0m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String YELLOW = "\u001B[33m";
 
     /**
      * Читает строковое представление лабиринта из файла.

@@ -6,4 +6,4 @@ package academy.maze.model;
  * @param point координаты точки.
  * @param cost вес точки.
  */
-public record Node(Point point, int cost) { }
+public record Node(Point point, int cost) {}

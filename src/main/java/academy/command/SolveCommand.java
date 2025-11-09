@@ -13,31 +13,47 @@ import java.util.Random;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(
-    name = "solve",
-    description = "Solve a maze with specified algorithm and points."
-)
+@Command(name = "solve", description = "Solve a maze with specified algorithm and points.")
 public class SolveCommand implements Runnable {
 
-    @Option(names = {"-a", "--algorithm"}, required = true, description = "Solving algorithm (Available: AStar, Dijkstra, FordBellman)")
+    @Option(
+            names = {"-a", "--algorithm"},
+            required = true,
+            description = "Solving algorithm (Available: AStar, Dijkstra, FordBellman)")
     private String algorithm;
 
-    @Option(names = {"-f", "--file"}, required = true, description = "Path to maze file")
+    @Option(
+            names = {"-f", "--file"},
+            required = true,
+            description = "Path to maze file")
     private String inputFile;
 
-    @Option(names = {"-s", "--start"}, required = true, description = "Start coordinates")
+    @Option(
+            names = {"-s", "--start"},
+            required = true,
+            description = "Start coordinates")
     private String startStr;
 
-    @Option(names = {"-e", "--end"}, required = true, description = "End coordinates")
+    @Option(
+            names = {"-e", "--end"},
+            required = true,
+            description = "End coordinates")
     private String endStr;
 
-    @Option(names = {"-o", "--output"}, description = "Output file for solved maze")
+    @Option(
+            names = {"-o", "--output"},
+            description = "Output file for solved maze")
     private String outputFile;
 
-    @Option(names = {"-u", "--unicode"}, description = "Print or save output in Unicode symbols")
+    @Option(
+            names = {"-u", "--unicode"},
+            description = "Print or save output in Unicode symbols")
     private boolean isUnicode;
 
-    @Option(names = {"-c", "--cut"}, description = "Cut a given number of walls in a maze, making the maze imperfect (Ignored if the number is too large for the maze)")
+    @Option(
+            names = {"-c", "--cut"},
+            description =
+                    "Cut a given number of walls in a maze, making the maze imperfect (Ignored if the number is too large for the maze)")
     private Integer cutWalls;
 
     @Override
@@ -67,9 +83,8 @@ public class SolveCommand implements Runnable {
         }
 
         try {
-            mazeSolver = SolverFactory
-                .createSolver(SolverType.valueOf(algorithm.trim()
-                    .toUpperCase()));
+            mazeSolver = SolverFactory.createSolver(
+                    SolverType.valueOf(algorithm.trim().toUpperCase()));
         } catch (IllegalArgumentException e) {
             System.err.println("Invalid algorithm: " + algorithm + " (Available: AStar, Dijkstra, FordBellman)");
             return;
@@ -84,8 +99,9 @@ public class SolveCommand implements Runnable {
         }
 
         try {
-            path = mazeSolver.solve(maze, parseCoordinates(startStr), parseCoordinates(endStr))
-                .orElseThrow(() -> new RuntimeException("Path not find"));
+            path = mazeSolver
+                    .solve(maze, parseCoordinates(startStr), parseCoordinates(endStr))
+                    .orElseThrow(() -> new RuntimeException("Path not find"));
         } catch (Exception e) {
             System.err.println("Unable to solve maze: " + e.getMessage());
             return;
@@ -139,4 +155,3 @@ public class SolveCommand implements Runnable {
         }
     }
 }
-

@@ -1,13 +1,14 @@
 package academy.maze.model;
 
-import java.util.Random;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Random;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 class MazeTest {
 
@@ -64,8 +65,7 @@ class MazeTest {
     void testCutRandomWallsNotEnoughWalls() {
         Maze smallMaze = new Maze(2, 2);
         Random random = new Random(1);
-        Exception ex = assertThrows(IllegalStateException.class,
-            () -> smallMaze.cutRandomWalls(random, 1));
+        Exception ex = assertThrows(IllegalStateException.class, () -> smallMaze.cutRandomWalls(random, 1));
         assertTrue(ex.getMessage().contains("Not enough walls"));
     }
 
@@ -74,8 +74,7 @@ class MazeTest {
     void testCutRandomWallsUnableToCutEnoughWalls() {
         Random random = new Random(1);
         Maze maze = new Maze(3, 3);
-        Exception ex = assertThrows(IllegalStateException.class,
-            () -> maze.cutRandomWalls(random, 5));
+        Exception ex = assertThrows(IllegalStateException.class, () -> maze.cutRandomWalls(random, 5));
         assertTrue(ex.getMessage().contains("Unable to cut through enough walls"));
     }
 
@@ -92,8 +91,7 @@ class MazeTest {
         Maze maze = new Maze(4, 4);
         maze.setCell(1, 1, CellType.ROAD);
         Random random = new Random(1);
-        Exception ex = assertThrows(IllegalStateException.class,
-            () -> maze.cutRandomWalls(random, 1));
+        Exception ex = assertThrows(IllegalStateException.class, () -> maze.cutRandomWalls(random, 1));
         assertTrue(ex.getMessage().contains("Not enough walls"));
     }
 
@@ -110,8 +108,7 @@ class MazeTest {
     void testEvenDimensionsLastCellInvalid() {
         Maze maze = new Maze(4, 4);
         Random random = new Random(1);
-        Exception ex = assertThrows(IllegalStateException.class,
-            () -> maze.cutRandomWalls(random, 2));
+        Exception ex = assertThrows(IllegalStateException.class, () -> maze.cutRandomWalls(random, 2));
         assertTrue(ex.getMessage().contains("Unable to cut through enough walls"));
     }
 

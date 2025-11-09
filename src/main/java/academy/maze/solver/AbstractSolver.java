@@ -12,8 +12,8 @@ import java.util.Optional;
 import java.util.Stack;
 
 /**
- * Абстрактный класс {@code AbstractSolver} реализует общие методы для решения лабиринтов.
- * Этот класс предоставляет базовый функционал для поиска путей и обработки клеток лабиринта.
+ * Абстрактный класс {@code AbstractSolver} реализует общие методы для решения лабиринтов. Этот класс предоставляет
+ * базовый функционал для поиска путей и обработки клеток лабиринта.
  */
 public abstract class AbstractSolver implements Solver {
 
@@ -31,8 +31,8 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Возвращает список соседних клеток для заданной клетки, которые находятся в пределах лабиринта
-     * и не являются стенами.
+     * Возвращает список соседних клеток для заданной клетки, которые находятся в пределах лабиринта и не являются
+     * стенами.
      *
      * @param maze лабиринт
      * @param cell текущая клетка
@@ -43,12 +43,7 @@ public abstract class AbstractSolver implements Solver {
         int x = cell.x();
         int y = cell.y();
 
-        Point[] possible = {
-            new Point(x - 1, y),
-            new Point(x + 1, y),
-            new Point(x, y - 1),
-            new Point(x, y + 1)
-        };
+        Point[] possible = {new Point(x - 1, y), new Point(x + 1, y), new Point(x, y - 1), new Point(x, y + 1)};
 
         for (Point p : possible) {
             if (isInBounds(maze, p) && maze.getCell(p.x(), p.y()) != CellType.WALL) {
@@ -71,8 +66,8 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Рассчитывает эвристическое расстояние между двумя клетками с использованием
-     * манхэттенского расстояния (разница по оси X + разница по оси Y).
+     * Рассчитывает эвристическое расстояние между двумя клетками с использованием манхэттенского расстояния (разница по
+     * оси X + разница по оси Y).
      *
      * @param a первая клетка
      * @param b вторая клетка
@@ -97,8 +92,8 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Восстанавливает путь от конечной точки до стартовой, используя карту предков,
-     * которая хранит информацию о том, с какой клетки была достигнута каждая клетка.
+     * Восстанавливает путь от конечной точки до стартовой, используя карту предков, которая хранит информацию о том, с
+     * какой клетки была достигнута каждая клетка.
      *
      * @param cameFrom карта предков, которая хранит информацию о пути
      * @param start стартовая точка
@@ -138,8 +133,8 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Расслабляет ребро, то есть обновляет расстояние до клетки, если найден более короткий путь.
-     * Если новое расстояние меньше текущего, обновляем стоимость и сохраняем информацию о предке.
+     * Расслабляет ребро, то есть обновляет расстояние до клетки, если найден более короткий путь. Если новое расстояние
+     * меньше текущего, обновляем стоимость и сохраняем информацию о предке.
      *
      * @param maze лабиринт
      * @param from начальная клетка
@@ -148,11 +143,8 @@ public abstract class AbstractSolver implements Solver {
      * @param cameFrom карта предков
      * @return {@code true}, если расстояние было обновлено, иначе {@code false}
      */
-    protected boolean relaxEdge(Maze maze,
-                                Point from,
-                                Point to,
-                                Map<Point, Integer> distance,
-                                Map<Point, Point> cameFrom) {
+    protected boolean relaxEdge(
+            Maze maze, Point from, Point to, Map<Point, Integer> distance, Map<Point, Point> cameFrom) {
 
         int newCost = distance.get(from) + getCellWeight(maze, to);
         if (newCost < distance.getOrDefault(to, Integer.MAX_VALUE)) {
@@ -190,5 +182,4 @@ public abstract class AbstractSolver implements Solver {
     protected Point swapCoordinates(Point point) {
         return new Point(point.y(), point.x());
     }
-
 }

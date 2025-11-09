@@ -1,6 +1,6 @@
 package academy.maze.solver;
 
-/** Класс {@code SolverFactory} является фабрикой для {@code Solver}*/
+/** Класс {@code SolverFactory} является фабрикой для {@code Solver} */
 public class SolverFactory {
 
     /**

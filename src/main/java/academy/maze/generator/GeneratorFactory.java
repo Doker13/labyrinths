@@ -2,7 +2,7 @@ package academy.maze.generator;
 
 import java.util.Random;
 
-/** Класс {@code GeneratorFactory} является фабрикой для {@code Generator}*/
+/** Класс {@code GeneratorFactory} является фабрикой для {@code Generator} */
 public class GeneratorFactory {
 
     /**

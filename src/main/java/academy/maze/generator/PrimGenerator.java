@@ -10,7 +10,7 @@ import java.util.Random;
 /**
  * Класс {@code PrimGenerator} реализует генератор лабиринта с использованием алгоритма Прима.
  *
- * <p>Алгоритм Прима строит лабиринт, добавляя случайные стены и соединяя их с уже посещенными клетками.</p>
+ * <p>Алгоритм Прима строит лабиринт, добавляя случайные стены и соединяя их с уже посещенными клетками.
  */
 public class PrimGenerator extends AbstractGenerator {
 
@@ -100,8 +100,7 @@ public class PrimGenerator extends AbstractGenerator {
      * @return {@code true}, если соединение допустимо, иначе {@code false}
      */
     private boolean isValidConnection(Maze maze, boolean[][] visited, Point a, Point b) {
-        return isInBounds(maze, a) && isInBounds(maze, b)
-            && (visited[a.x()][a.y()] ^ visited[b.x()][b.y()]);
+        return isInBounds(maze, a) && isInBounds(maze, b) && (visited[a.x()][a.y()] ^ visited[b.x()][b.y()]);
     }
 
     /**

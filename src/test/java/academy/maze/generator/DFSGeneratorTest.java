@@ -1,5 +1,8 @@
 package academy.maze.generator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import academy.maze.model.Maze;
 import academy.maze.util.MazeAdapter;
 import academy.maze.util.MazeIO;
@@ -14,8 +17,6 @@ import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DFSGeneratorTest {
 
@@ -29,18 +30,19 @@ class DFSGeneratorTest {
         String resourcePath = "generate_cases/dfs";
 
         try {
-            Path dirPath = Paths.get(Objects.requireNonNull(DFSGeneratorTest.class.getClassLoader().getResource(resourcePath)).toURI());
+            Path dirPath = Paths.get(Objects.requireNonNull(
+                            DFSGeneratorTest.class.getClassLoader().getResource(resourcePath))
+                    .toURI());
 
             try (var files = Files.list(dirPath)) {
                 List<String> mazeFiles = files.filter(Files::isRegularFile)
-                    .map(Path::getFileName)
-                    .map(Path::toString)
-                    .toList();
+                        .map(Path::getFileName)
+                        .map(Path::toString)
+                        .toList();
 
                 for (String mazeFile : mazeFiles) {
                     Path filePath = dirPath.resolve(mazeFile);
-                    mazes.put(mazeFile.replaceAll(".txt", ""),
-                        MazeIO.readFromFile(filePath.toString()));
+                    mazes.put(mazeFile.replaceAll(".txt", ""), MazeIO.readFromFile(filePath.toString()));
                 }
             }
         } catch (Exception e) {
@@ -125,14 +127,16 @@ class DFSGeneratorTest {
     @Test
     @DisplayName("Попытка генерации лабиринта размером 1x1 должна привести к исключению")
     void testGenerateInvalidSize1x1() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> generator.generate(1, 1));
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> generator.generate(1, 1));
         assertEquals("Width and height of the maze must be at least 1", exception.getMessage());
     }
 
     @Test
     @DisplayName("Попытка генерации лабиринта размером 2x2 должна привести к исключению")
     void testGenerateInvalidSize2x2() {
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> generator.generate(2, 2));
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> generator.generate(2, 2));
         assertEquals("Width and height of the maze must be at least 1", exception.getMessage());
     }
 }

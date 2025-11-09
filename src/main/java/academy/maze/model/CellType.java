@@ -1,8 +1,6 @@
 package academy.maze.model;
 
-/**
- * Перечисление {@code CellType} описывает типы поверхностей в лабиринте и их вес.
- */
+/** Перечисление {@code CellType} описывает типы поверхностей в лабиринте и их вес. */
 public enum CellType {
     WALL(Integer.MAX_VALUE),
     ROAD(2),
