@@ -20,7 +20,7 @@ public abstract class AbstractGenerator implements Generator {
     private static final int COIN_CHANCE = 5;
     private static final int ROAD_CHANCE = CHANCE - SWAMP_CHANCE - COIN_CHANCE;
 
-    private static boolean IS_RANDOM_PASSAGE_TYPE = true;
+    private boolean isRandomPassageType = true;
 
     /**
      * Конструктор, инициализирующий генератор с заданным случайным объектом.
@@ -39,7 +39,7 @@ public abstract class AbstractGenerator implements Generator {
      * @param isRandomPassageType будут ли генерироваться поверхности монеты или болота в лабиринте
      */
     protected AbstractGenerator(Random random, boolean isRandomPassageType) {
-        IS_RANDOM_PASSAGE_TYPE = isRandomPassageType;
+        this.isRandomPassageType = isRandomPassageType;
         RANDOM = random;
     }
 
@@ -49,7 +49,7 @@ public abstract class AbstractGenerator implements Generator {
      * @return случайный тип прохода {@link CellType}
      */
     protected CellType getPassageType() {
-        if (IS_RANDOM_PASSAGE_TYPE) {
+        if (isRandomPassageType) {
             int chance = RANDOM.nextInt(CHANCE);
             CellType[] types = {CellType.SWAMP, CellType.COIN, CellType.ROAD};
             int[] chances = {SWAMP_CHANCE, COIN_CHANCE, ROAD_CHANCE};
