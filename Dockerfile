@@ -4,6 +4,6 @@ FROM ${RUNTIME_IMAGE}
 
 WORKDIR /app
 USER nobody
-COPY target/app.jar .
+COPY target/project-1.0.jar .
 
-ENTRYPOINT ["java", "-cp", "app.jar", "academy.Application"]
+ENTRYPOINT ["java", "-cp", "project-1.0.jar", "academy.Application"]
