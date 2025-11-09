@@ -1,4 +1,4 @@
-package academy.maze.dto;
+package academy.maze.model;
 
 /**
  * Координаты точки
