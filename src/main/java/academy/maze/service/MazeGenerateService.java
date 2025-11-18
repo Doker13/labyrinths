@@ -13,12 +13,8 @@ public class MazeGenerateService {
                          int height,
                          boolean allowRandomPassage,
                          Integer cutWalls) {
-        Generator generator;
-        try {
-            generator = GeneratorFactory.createGenerator(algorithm, allowRandomPassage);
-        } catch (IllegalArgumentException e) {
-            throw new RuntimeException("Invalid algorithm: " + algorithm + " (Available: DFS, Prim, HuntKill)");
-        }
+
+        Generator generator = GeneratorFactory.createGenerator(algorithm, allowRandomPassage);
 
         Maze maze;
         try {

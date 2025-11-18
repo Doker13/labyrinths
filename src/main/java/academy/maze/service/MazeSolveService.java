@@ -10,12 +10,8 @@ import academy.maze.solver.SolverType;
 public class MazeSolveService {
 
     public Path solve(Maze maze, SolverType algorithm, Point start, Point end) {
-        Solver solver;
-        try {
-            solver = SolverFactory.createSolver(algorithm);
-        } catch (IllegalArgumentException e) {
-            throw new RuntimeException("Invalid algorithm: " + algorithm + " (Available: AStar, Dijkstra, FordBellman)");
-        }
+
+        Solver solver = SolverFactory.createSolver(algorithm);
 
         try {
             return solver.solve(maze, start, end)
