@@ -195,15 +195,4 @@ public class FordBellmanSolverTest {
 
         assertEquals(expected, actual);
     }
-
-    @Test
-    @DisplayName("Проверка эвристической функции")
-    void testHeuristicCalculation() {
-        DijkstraSolver solverImpl = new DijkstraSolver();
-        Point a = new Point(0, 0);
-        Point b = new Point(3, 4);
-
-        double distance = solverImpl.heuristic(a, b);
-        assertEquals(7.0, distance);
-    }
 }

@@ -53,18 +53,6 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Рассчитывает эвристическое расстояние между двумя клетками с использованием манхэттенского расстояния (разница по
-     * оси X + разница по оси Y).
-     *
-     * @param a первая клетка
-     * @param b вторая клетка
-     * @return эвристическое расстояние между клетками
-     */
-    protected double heuristic(Point a, Point b) {
-        return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
-    }
-
-    /**
      * Проверяет, находятся ли точки старта и финиша в пределах лабиринта.
      *
      * @param maze лабиринт

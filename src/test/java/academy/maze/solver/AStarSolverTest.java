@@ -199,7 +199,7 @@ public class AStarSolverTest {
     @Test
     @DisplayName("Проверка эвристической функции")
     void testHeuristicCalculation() {
-        DijkstraSolver solverImpl = new DijkstraSolver();
+        AStarSolver solverImpl = new AStarSolver();
         Point a = new Point(0, 0);
         Point b = new Point(3, 4);
 
