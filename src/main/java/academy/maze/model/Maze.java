@@ -33,20 +33,17 @@ public final class Maze {
     }
 
     /**
-     * Прорубает случайные стены в лабиринте и возвращает измененную копию.
+     * Прорубает случайные стены в лабиринте.
      *
-     * @param random объект SecureRandom для случайных чисел
+     * @param random объект Random для случайных чисел
      * @param numCuts количество стен, которые нужно прорубить
-     * @return измененная копия лабиринта
      * @throws IllegalStateException если не удается прорубить стену
      */
-    public Maze cutRandomWalls(Random random, int numCuts) {
-        Maze copiedMaze = deepCopy();
-
+    public void cutRandomWalls(Random random, int numCuts) {
         List<Point> possibleWalls = new ArrayList<>();
-        for (int row = 1; row < copiedMaze.height - 1; row++) {
-            for (int col = 1; col < copiedMaze.width - 1; col++) {
-                if (copiedMaze.getCell(row, col) == CellType.WALL && hasValidNeighbours(row, col, copiedMaze)) {
+        for (int row = 1; row < height - 1; row++) {
+            for (int col = 1; col < width - 1; col++) {
+                if (getCell(row, col) == CellType.WALL && hasValidNeighbours(row, col, this)) {
                     possibleWalls.add(new Point(row, col));
                 }
             }
@@ -64,7 +61,7 @@ public final class Maze {
             int row = wall.x();
             int col = wall.y();
 
-            copiedMaze.setCell(row, col, CellType.ROAD);
+            this.setCell(row, col, CellType.ROAD);
             cuts++;
 
             removeAdjacentWalls(possibleWalls, row, col);
@@ -73,8 +70,6 @@ public final class Maze {
         if (cuts < numCuts) {
             throw new IllegalStateException("Unable to cut through enough walls");
         }
-
-        return copiedMaze;
     }
 
     /**
@@ -137,21 +132,6 @@ public final class Maze {
         }
 
         possibleWalls.removeAll(toRemove);
-    }
-
-    /**
-     * Создает глубокую копию лабиринта.
-     *
-     * @return новая глубокая копия лабиринта
-     */
-    public Maze deepCopy() {
-        Maze copiedMaze = new Maze(this.height, this.width);
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                copiedMaze.setCell(i, j, this.getCell(i, j));
-            }
-        }
-        return copiedMaze;
     }
 
     /**

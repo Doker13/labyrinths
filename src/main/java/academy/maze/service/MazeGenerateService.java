@@ -23,7 +23,7 @@ public class MazeGenerateService {
 
         if (cutWalls != null) {
             try {
-                maze = maze.cutRandomWalls(new Random(), cutWalls);
+                maze.cutRandomWalls(new Random(), cutWalls);
             } catch (IllegalStateException e) {
                 throw new RuntimeException("Unable to cut walls: " + e.getMessage());
             }

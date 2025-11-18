@@ -29,34 +29,19 @@ class MazeTest {
     }
 
     @Test
-    @DisplayName("Глубокое копирование")
-    void testDeepCopy() {
-        maze.setCell(2, 2, CellType.ROAD);
-        Maze copy = maze.deepCopy();
-        assertEquals(CellType.ROAD, copy.getCell(2, 2));
-        maze.setCell(2, 2, CellType.WALL);
-        assertEquals(CellType.ROAD, copy.getCell(2, 2));
-    }
-
-    @Test
     @DisplayName("Прорубание стен")
     void testCutRandomWalls() {
         Random random = new Random(1);
-        Maze cutMaze = maze.cutRandomWalls(random, 3);
+        maze.cutRandomWalls(random, 3);
         int roads = 0;
-        for (int i = 0; i < cutMaze.getHeight(); i++) {
-            for (int j = 0; j < cutMaze.getWidth(); j++) {
-                if (cutMaze.getCell(i, j) == CellType.ROAD) {
+        for (int i = 0; i < maze.getHeight(); i++) {
+            for (int j = 0; j < maze.getWidth(); j++) {
+                if (maze.getCell(i, j) == CellType.ROAD) {
                     roads++;
                 }
             }
         }
         assertEquals(3, roads);
-        for (int i = 0; i < maze.getHeight(); i++) {
-            for (int j = 0; j < maze.getWidth(); j++) {
-                assertEquals(CellType.WALL, maze.getCell(i, j));
-            }
-        }
     }
 
     @Test
