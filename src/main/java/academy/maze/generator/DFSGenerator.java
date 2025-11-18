@@ -1,9 +1,9 @@
 package academy.maze.generator;
 
 import academy.maze.model.Maze;
-import academy.maze.model.Path;
 import academy.maze.model.Point;
 import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Random;
 
@@ -33,11 +33,11 @@ public class DFSGenerator extends AbstractGenerator {
         Maze maze = new Maze(height, width);
         boolean[][] visited = new boolean[height][width];
         Point start = getRandomStartPoint(width, height);
-        Path path = new Path(new ArrayDeque<>());
-        path.points().push(start);
+        Deque<Point> path = new ArrayDeque<>();
+        path.push(start);
         visited[start.x()][start.y()] = true;
         maze.setCell(start.x(), start.y(), getPassageType());
-        while (!path.points().isEmpty()) {
+        while (!path.isEmpty()) {
             handleCell(maze, visited, path);
         }
         return maze;
@@ -48,19 +48,22 @@ public class DFSGenerator extends AbstractGenerator {
      *
      * @param maze лабиринт
      * @param visited массив посещенных клеток
-     * @param path путь, хранящий текущие клетки
+     * @param path стек текущего пути
      */
-    private void handleCell(Maze maze, boolean[][] visited, Path path) {
-        Point current = path.points().peek();
-        assert current != null;
+    private void handleCell(Maze maze, boolean[][] visited, Deque<Point> path) {
+        Point current = path.peek();
+        if (current == null) {
+            path.clear();
+            return;
+        }
         List<Point> unvisitedNeighbors = getUnvisitedNeighbors(maze, current, visited);
         if (!unvisitedNeighbors.isEmpty()) {
             Point next = getRandomNeighbor(unvisitedNeighbors);
             createPassage(maze, current, next);
             visited[next.x()][next.y()] = true;
-            path.points().push(next);
+            path.push(next);
         } else {
-            path.points().pop();
+            path.pop();
         }
     }
 }
