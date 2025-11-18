@@ -10,6 +10,7 @@ import academy.maze.util.MazeAdapter;
 import academy.maze.util.MazeIO;
 import java.io.IOException;
 import java.util.Random;
+import academy.maze.util.PointConverter;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
@@ -31,14 +32,16 @@ public class SolveCommand implements Runnable {
     @Option(
             names = {"-s", "--start"},
             required = true,
-            description = "Start coordinates")
-    private String startStr;
+            description = "Start coordinates",
+            converter = PointConverter.class)
+    private Point start;
 
     @Option(
             names = {"-e", "--end"},
             required = true,
-            description = "End coordinates")
-    private String endStr;
+            description = "End coordinates",
+            converter = PointConverter.class)
+    private Point end;
 
     @Option(
             names = {"-o", "--output"},
@@ -100,7 +103,7 @@ public class SolveCommand implements Runnable {
 
         try {
             path = mazeSolver
-                    .solve(maze, parseCoordinates(startStr), parseCoordinates(endStr))
+                    .solve(maze, start, end)
                     .orElseThrow(() -> new RuntimeException("Path not find"));
         } catch (Exception e) {
             System.err.println("Unable to solve maze: " + e.getMessage());
@@ -129,27 +132,6 @@ public class SolveCommand implements Runnable {
             } catch (IllegalArgumentException e) {
                 System.err.println("Bad filename: " + e.getMessage());
             }
-        }
-    }
-
-    public Point parseCoordinates(String coordinateStr) {
-        String regex = "^\\d+,\\d+$";
-
-        if (!coordinateStr.matches(regex)) {
-            throw new IllegalArgumentException("Invalid coordinate format. Expected format: x,y");
-        }
-
-        String[] parts = coordinateStr.split(",");
-        if (parts.length != 2) {
-            throw new IllegalArgumentException("Invalid coordinate format. Expected exactly two numbers");
-        }
-
-        try {
-            int x = Integer.parseInt(parts[0].trim());
-            int y = Integer.parseInt(parts[1].trim());
-            return new Point(x, y);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Invalid coordinate values. Both x and y should be integers", e);
         }
     }
 }
