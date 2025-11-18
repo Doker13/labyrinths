@@ -154,7 +154,7 @@ public class MazeAdapter {
         StringBuilder sb = new StringBuilder();
         for (char[] row : grid) {
             sb.append(row);
-            sb.append('\n');
+            sb.append(System.lineSeparator());
         }
         return sb.toString();
     }
@@ -215,7 +215,7 @@ public class MazeAdapter {
             char pathChar,
             char pathBeginChar,
             char pathEndChar) {
-        String[] rows = str.strip().split("\n");
+        String[] rows = str.strip().split(System.lineSeparator());
         int height = rows.length;
         int width = rows[0].length();
         Maze maze = new Maze(height, width);
