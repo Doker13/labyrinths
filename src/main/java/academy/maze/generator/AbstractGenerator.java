@@ -17,8 +17,12 @@ public abstract class AbstractGenerator implements Generator {
     protected final Random RANDOM;
     private static final int CHANCE = 100;
     private static final int SWAMP_CHANCE = 2;
-    private static final int COIN_CHANCE = 5;
+    private static final int COIN_CHANCE = 3;
     private static final int ROAD_CHANCE = CHANCE - SWAMP_CHANCE - COIN_CHANCE;
+
+    private static final int[][] DIRECTIONS = {
+        {-2, 0}, {2, 0}, {0, -2}, {0, 2}
+    };
 
     private boolean isRandomPassageType = true;
 
@@ -101,28 +105,15 @@ public abstract class AbstractGenerator implements Generator {
         List<Point> neighbors = new ArrayList<>();
         int x = cell.x();
         int y = cell.y();
-        if (x > 1) {
-            Point neighbor = new Point(x - 2, y);
-            if (isInBounds(maze, neighbor) && !visited[x - 2][y]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (x < maze.getHeight() - 2) {
-            Point neighbor = new Point(x + 2, y);
-            if (isInBounds(maze, neighbor) && !visited[x + 2][y]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (y > 1) {
-            Point neighbor = new Point(x, y - 2);
-            if (isInBounds(maze, neighbor) && !visited[x][y - 2]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (y < maze.getWidth() - 2) {
-            Point neighbor = new Point(x, y + 2);
-            if (isInBounds(maze, neighbor) && !visited[x][y + 2]) {
-                neighbors.add(neighbor);
+        int height = maze.getHeight();
+        int width = maze.getWidth();
+
+        for (int[] d : DIRECTIONS) {
+            int nx = x + d[0];
+            int ny = y + d[1];
+
+            if (nx > 0 && nx < height - 1 && ny > 0 && ny < width - 1 && !visited[nx][ny]) {
+                neighbors.add(new Point(nx, ny));
             }
         }
         return neighbors;
@@ -140,28 +131,15 @@ public abstract class AbstractGenerator implements Generator {
         List<Point> neighbors = new ArrayList<>();
         int x = cell.x();
         int y = cell.y();
-        if (x > 1) {
-            Point neighbor = new Point(x - 2, y);
-            if (isInBounds(maze, neighbor) && visited[x - 2][y]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (x < maze.getHeight() - 2) {
-            Point neighbor = new Point(x + 2, y);
-            if (isInBounds(maze, neighbor) && visited[x + 2][y]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (y > 1) {
-            Point neighbor = new Point(x, y - 2);
-            if (isInBounds(maze, neighbor) && visited[x][y - 2]) {
-                neighbors.add(neighbor);
-            }
-        }
-        if (y < maze.getWidth() - 2) {
-            Point neighbor = new Point(x, y + 2);
-            if (isInBounds(maze, neighbor) && visited[x][y + 2]) {
-                neighbors.add(neighbor);
+        int height = maze.getHeight();
+        int width = maze.getWidth();
+
+        for (int[] d : DIRECTIONS) {
+            int nx = x + d[0];
+            int ny = y + d[1];
+
+            if (nx > 0 && nx < height - 1 && ny > 0 && ny < width - 1 && visited[nx][ny]) {
+                neighbors.add(new Point(nx, ny));
             }
         }
         return neighbors;
