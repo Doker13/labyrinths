@@ -14,10 +14,6 @@ public class PointConverter implements CommandLine.ITypeConverter<Point> {
         }
 
         String[] parts = coordinateStr.split(",");
-        if (parts.length != 2) {
-            throw new IllegalArgumentException("Invalid coordinate format. Expected exactly two numbers");
-        }
-
         try {
             int x = Integer.parseInt(parts[0].trim());
             int y = Integer.parseInt(parts[1].trim());
