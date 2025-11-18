@@ -1,7 +1,5 @@
 package academy.maze.generator;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import academy.maze.model.Maze;
 import academy.maze.util.MazeAdapter;
 import academy.maze.util.MazeIO;
@@ -16,6 +14,7 @@ import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class HuntKillGeneratorTest {
 
