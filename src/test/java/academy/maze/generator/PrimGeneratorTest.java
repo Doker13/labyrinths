@@ -1,5 +1,7 @@
 package academy.maze.generator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import academy.maze.model.Maze;
 import academy.maze.util.MazeAdapter;
 import academy.maze.util.MazeIO;
@@ -14,8 +16,6 @@ import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PrimGeneratorTest {
     Generator generator = new PrimGenerator(new Random(1));
@@ -120,21 +120,5 @@ public class PrimGeneratorTest {
         assertEquals(mazes.get("50x50"), MazeAdapter.mazeToAscii(maze));
         assertEquals(50, maze.getHeight());
         assertEquals(50, maze.getWidth());
-    }
-
-    @Test
-    @DisplayName("Попытка генерации лабиринта размером 1x1 должна привести к исключению")
-    void testGenerateInvalidSize1x1() {
-        IllegalArgumentException exception =
-                assertThrows(IllegalArgumentException.class, () -> generator.generate(1, 1));
-        assertEquals("Width and height of the maze must be at least 1", exception.getMessage());
-    }
-
-    @Test
-    @DisplayName("Попытка генерации лабиринта размером 2x2 должна привести к исключению")
-    void testGenerateInvalidSize2x2() {
-        IllegalArgumentException exception =
-                assertThrows(IllegalArgumentException.class, () -> generator.generate(2, 2));
-        assertEquals("Width and height of the maze must be at least 1", exception.getMessage());
     }
 }

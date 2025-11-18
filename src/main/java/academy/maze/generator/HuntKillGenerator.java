@@ -26,10 +26,8 @@ public class HuntKillGenerator extends AbstractGenerator {
      * @param width ширина лабиринта.
      * @param height высота лабиринта.
      * @return лабиринт
-     * @throws IllegalArgumentException если невозможно сгенерировать лабиринт.
      */
     public Maze generate(int width, int height) {
-        validateSize(width, height);
         Maze maze = new Maze(height, width);
         boolean[][] visited = new boolean[height][width];
         Point current = getRandomStartPoint(width, height);

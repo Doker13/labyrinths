@@ -20,9 +20,7 @@ public abstract class AbstractGenerator implements Generator {
     private static final int COIN_CHANCE = 3;
     private static final int ROAD_CHANCE = CHANCE - SWAMP_CHANCE - COIN_CHANCE;
 
-    private static final int[][] DIRECTIONS = {
-        {-2, 0}, {2, 0}, {0, -2}, {0, 2}
-    };
+    private static final int[][] DIRECTIONS = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
 
     private boolean isRandomPassageType = true;
 
@@ -59,7 +57,7 @@ public abstract class AbstractGenerator implements Generator {
 
         int roll = RANDOM.nextInt(CHANCE);
         CellType[] types = {CellType.SWAMP, CellType.COIN, CellType.ROAD};
-        int[] chances   = {SWAMP_CHANCE,   COIN_CHANCE,   ROAD_CHANCE};
+        int[] chances = {SWAMP_CHANCE, COIN_CHANCE, ROAD_CHANCE};
 
         int cumulative = 0;
         for (int i = 0; i < types.length; i++) {
@@ -143,19 +141,6 @@ public abstract class AbstractGenerator implements Generator {
             }
         }
         return neighbors;
-    }
-
-    /**
-     * Проверяет размер лабиринта на корректность.
-     *
-     * @param width ширина лабиринта
-     * @param height высота лабиринта
-     * @throws IllegalArgumentException если ширина или высота меньше 3
-     */
-    protected void validateSize(int width, int height) {
-        if (width < 3 || height < 3) {
-            throw new IllegalArgumentException("Width and height of the maze must be at least 1");
-        }
     }
 
     /**

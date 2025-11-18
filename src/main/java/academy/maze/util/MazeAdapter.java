@@ -165,8 +165,7 @@ public class MazeAdapter {
      * @param str строковое представление лабиринта
      * @return лабиринт, полученный из строки
      */
-
-    public static Maze toMaze (String str) {
+    public static Maze toMaze(String str) {
         if (str.contains("#") && !str.contains("█")) {
             return MazeAdapter.asciiToMaze(str);
         } else {

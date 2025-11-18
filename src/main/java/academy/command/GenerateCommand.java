@@ -57,13 +57,7 @@ public class GenerateCommand implements Runnable {
     @Override
     public void run() {
         try {
-            Maze maze = generator.generate(
-                algorithm,
-                width + 2,
-                height + 2,
-                !isRandomPassageType,
-                cutWalls
-            );
+            Maze maze = generator.generate(algorithm, width, height, !isRandomPassageType, cutWalls);
             String result = renderer.render(maze, null, isUnicode);
             outputService.output(result, outputFile);
         } catch (RuntimeException e) {

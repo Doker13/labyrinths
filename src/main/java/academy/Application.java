@@ -5,11 +5,11 @@ import academy.command.SolveCommand;
 import picocli.CommandLine;
 
 @CommandLine.Command(
-    name = "maze-app",
-    version = "1.0",
-    mixinStandardHelpOptions = true,
-    description = "Maze generator and solver CLI application.",
-    subcommands = {GenerateCommand.class, SolveCommand.class})
+        name = "maze-app",
+        version = "1.0",
+        mixinStandardHelpOptions = true,
+        description = "Maze generator and solver CLI application.",
+        subcommands = {GenerateCommand.class, SolveCommand.class})
 public class Application implements Runnable {
 
     public static void main(String[] args) {
@@ -22,7 +22,8 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        System.out.print("""
+        System.out.print(
+                """
             Use one of the subcommands:
             generate - to generate maze
             solve - to solve maze

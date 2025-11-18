@@ -11,7 +11,6 @@ public interface Generator {
      * @param width ширина лабиринта.
      * @param height высота лабиринта.
      * @return лабиринт
-     * @throws IllegalArgumentException если невозможно сгенерировать лабиринт.
      */
     Maze generate(int width, int height);
 }

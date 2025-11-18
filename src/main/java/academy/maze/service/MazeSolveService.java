@@ -14,8 +14,7 @@ public class MazeSolveService {
         Solver solver = SolverFactory.createSolver(algorithm);
 
         try {
-            return solver.solve(maze, start, end)
-                .orElseThrow(() -> new RuntimeException("Path not find"));
+            return solver.solve(maze, start, end).orElseThrow(() -> new RuntimeException("Path not find"));
         } catch (Exception e) {
             throw new RuntimeException("Unable to solve maze: " + e.getMessage());
         }
