@@ -18,8 +18,8 @@ public class DFSGenerator extends AbstractGenerator {
         super(random);
     }
 
-    protected DFSGenerator(Random random, boolean isRandomPassageType) {
-        super(random, isRandomPassageType);
+    protected DFSGenerator(Random random, boolean isOnlyRoadPassage) {
+        super(random, isOnlyRoadPassage);
     }
 
     /**

@@ -52,12 +52,12 @@ public class GenerateCommand implements Runnable {
     @Option(
             names = {"-n", "--no_random_passage"},
             description = "When this flag is set, coins and swamps will not appear in the maze")
-    private boolean isRandomPassageType;
+    private boolean isOnlyRoadPassage;
 
     @Override
     public void run() {
         try {
-            Maze maze = generator.generate(algorithm, width, height, !isRandomPassageType, cutWalls);
+            Maze maze = generator.generate(algorithm, width, height, isOnlyRoadPassage, cutWalls);
             String result = renderer.render(maze, null, isUnicode);
             outputService.output(result, outputFile);
         } catch (RuntimeException e) {

@@ -16,8 +16,8 @@ public class HuntKillGenerator extends AbstractGenerator {
         super(random);
     }
 
-    protected HuntKillGenerator(Random random, boolean isRandomPassageType) {
-        super(random, isRandomPassageType);
+    protected HuntKillGenerator(Random random, boolean isOnlyRoadPassage) {
+        super(random, isOnlyRoadPassage);
     }
 
     /**

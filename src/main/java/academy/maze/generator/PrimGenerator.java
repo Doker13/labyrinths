@@ -18,8 +18,8 @@ public class PrimGenerator extends AbstractGenerator {
         super(random);
     }
 
-    protected PrimGenerator(Random random, boolean isRandomPassageType) {
-        super(random, isRandomPassageType);
+    protected PrimGenerator(Random random, boolean isOnlyRoadPassage) {
+        super(random, isOnlyRoadPassage);
     }
 
     /**

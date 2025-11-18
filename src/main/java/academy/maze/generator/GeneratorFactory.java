@@ -25,16 +25,16 @@ public class GeneratorFactory {
      * Фабричный метод.
      *
      * @param type тип генератора лабиринта
-     * @param isRandomPassageType будут ли генерироваться поверхности монеты или болота в лабиринте
+     * @param isOnlyRoadPassage будут ли генерироваться поверхности монеты или болота в лабиринте
      * @return генератор лабиринта
      */
-    public static Generator createGenerator(GeneratorType type, boolean isRandomPassageType) {
+    public static Generator createGenerator(GeneratorType type, boolean isOnlyRoadPassage) {
         Random random = new Random();
 
         return switch (type) {
-            case DFS -> new DFSGenerator(random, isRandomPassageType);
-            case HUNTKILL -> new HuntKillGenerator(random, isRandomPassageType);
-            case PRIM -> new PrimGenerator(random, isRandomPassageType);
+            case DFS -> new DFSGenerator(random, isOnlyRoadPassage);
+            case HUNTKILL -> new HuntKillGenerator(random, isOnlyRoadPassage);
+            case PRIM -> new PrimGenerator(random, isOnlyRoadPassage);
         };
     }
 }

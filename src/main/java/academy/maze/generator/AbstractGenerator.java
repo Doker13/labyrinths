@@ -22,7 +22,7 @@ public abstract class AbstractGenerator implements Generator {
 
     private static final int[][] DIRECTIONS = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
 
-    private boolean isRandomPassageType = true;
+    private boolean isOnlyRoadPassage = false;
 
     /**
      * Конструктор, инициализирующий генератор с заданным случайным объектом.
@@ -38,10 +38,10 @@ public abstract class AbstractGenerator implements Generator {
      * монеты или болота в лабиринте.
      *
      * @param random объект {@link Random} для генерации случайных чисел
-     * @param isRandomPassageType будут ли генерироваться поверхности монеты или болота в лабиринте
+     * @param isOnlyRoadPassage будут ли генерироваться поверхности монеты или болота в лабиринте
      */
-    protected AbstractGenerator(Random random, boolean isRandomPassageType) {
-        this.isRandomPassageType = isRandomPassageType;
+    protected AbstractGenerator(Random random, boolean isOnlyRoadPassage) {
+        this.isOnlyRoadPassage = isOnlyRoadPassage;
         RANDOM = random;
     }
 
@@ -51,7 +51,7 @@ public abstract class AbstractGenerator implements Generator {
      * @return случайный тип прохода {@link CellType}
      */
     protected CellType getPassageType() {
-        if (!isRandomPassageType) {
+        if (isOnlyRoadPassage) {
             return CellType.ROAD;
         }
 

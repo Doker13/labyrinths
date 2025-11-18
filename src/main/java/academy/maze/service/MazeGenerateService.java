@@ -9,9 +9,9 @@ import java.util.Random;
 
 public class MazeGenerateService {
 
-    public Maze generate(GeneratorType algorithm, int width, int height, boolean allowRandomPassage, Integer cutWalls) {
+    public Maze generate(GeneratorType algorithm, int width, int height, boolean isOnlyRoadPassage, Integer cutWalls) {
 
-        Generator generator = GeneratorFactory.createGenerator(algorithm, allowRandomPassage);
+        Generator generator = GeneratorFactory.createGenerator(algorithm, isOnlyRoadPassage);
 
         Maze maze;
         try {
