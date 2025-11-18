@@ -25,7 +25,7 @@ public class MazeGenerateService {
             try {
                 maze.cutRandomWalls(new Random(), cutWalls);
             } catch (IllegalStateException e) {
-                throw new RuntimeException("Unable to cut walls: " + e.getMessage());
+                System.err.println("Unable to cut walls: " + e.getMessage());
             }
         }
 
