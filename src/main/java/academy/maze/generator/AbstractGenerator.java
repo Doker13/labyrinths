@@ -49,19 +49,22 @@ public abstract class AbstractGenerator implements Generator {
      * @return случайный тип прохода {@link CellType}
      */
     protected CellType getPassageType() {
-        if (isRandomPassageType) {
-            int chance = RANDOM.nextInt(CHANCE);
-            CellType[] types = {CellType.SWAMP, CellType.COIN, CellType.ROAD};
-            int[] chances = {SWAMP_CHANCE, COIN_CHANCE, ROAD_CHANCE};
-            for (int i = 0; i < types.length; i++) {
-                if (chance < chances[i]) {
-                    return types[i];
-                }
-            }
-            return types[types.length - 1];
-        } else {
+        if (!isRandomPassageType) {
             return CellType.ROAD;
         }
+
+        int roll = RANDOM.nextInt(CHANCE);
+        CellType[] types = {CellType.SWAMP, CellType.COIN, CellType.ROAD};
+        int[] chances   = {SWAMP_CHANCE,   COIN_CHANCE,   ROAD_CHANCE};
+
+        int cumulative = 0;
+        for (int i = 0; i < types.length; i++) {
+            cumulative += chances[i];
+            if (roll < cumulative) {
+                return types[i];
+            }
+        }
+        return CellType.ROAD;
     }
 
     /**
