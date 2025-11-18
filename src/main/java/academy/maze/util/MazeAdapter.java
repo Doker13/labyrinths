@@ -160,6 +160,21 @@ public class MazeAdapter {
     }
 
     /**
+     * Преобразует строку в лабиринт.
+     *
+     * @param str строковое представление лабиринта
+     * @return лабиринт, полученный из строки
+     */
+
+    public static Maze toMaze (String str) {
+        if (str.contains("#") && !str.contains("█")) {
+            return MazeAdapter.asciiToMaze(str);
+        } else {
+            return MazeAdapter.unicodeToMaze(str);
+        }
+    }
+
+    /**
      * Преобразует строку в лабиринт в формате ASCII.
      *
      * @param str строковое представление лабиринта в формате ASCII

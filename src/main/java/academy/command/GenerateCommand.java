@@ -1,18 +1,19 @@
 package academy.command;
 
-import academy.maze.generator.Generator;
-import academy.maze.generator.GeneratorFactory;
 import academy.maze.generator.GeneratorType;
 import academy.maze.model.Maze;
-import academy.maze.util.MazeAdapter;
-import academy.maze.util.MazeIO;
-import java.io.IOException;
-import java.util.Random;
+import academy.maze.service.MazeGenerateService;
+import academy.maze.service.MazeOutputService;
+import academy.maze.service.MazeRendererService;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 @Command(name = "generate", description = "Generate a maze with specified algorithm and dimensions.")
 public class GenerateCommand implements Runnable {
+
+    private final MazeGenerateService generator = new MazeGenerateService();
+    private final MazeRendererService renderer = new MazeRendererService();
+    private final MazeOutputService outputService = new MazeOutputService();
 
     @Option(
             names = {"-a", "--algorithm"},
@@ -55,54 +56,18 @@ public class GenerateCommand implements Runnable {
 
     @Override
     public void run() {
-        Generator mazeGenerator;
-        Maze maze;
-        String mazeString;
-
         try {
-            mazeGenerator = GeneratorFactory.createGenerator(algorithm, !isRandomPassageType);
-        } catch (IllegalArgumentException e) {
-            System.err.println("Invalid algorithm: " + algorithm + " (Available: DFS, Prim, HuntKill)");
-            return;
-        }
-
-        try {
-            maze = mazeGenerator.generate(width + 2, height + 2);
-        } catch (IllegalArgumentException e) {
-            System.err.println("Unable to generate maze: " + e.getMessage());
-            return;
-        }
-
-        if (cutWalls != null) {
-            try {
-                maze = maze.cutRandomWalls(new Random(), cutWalls);
-            } catch (IllegalStateException e) {
-                System.err.println("Unable to cut walls: " + e.getMessage());
-            }
-        }
-
-        try {
-            if (isUnicode) {
-                mazeString = MazeAdapter.mazeToUnicode(maze);
-            } else {
-                mazeString = MazeAdapter.mazeToAscii(maze);
-            }
-        } catch (IllegalArgumentException e) {
-            System.err.println("Unable to convert generated maze to string: " + e.getMessage());
-            return;
-        }
-
-        if (outputFile == null) {
-            MazeIO.printMaze(mazeString);
-        } else {
-            try {
-                MazeIO.saveToFile(mazeString, outputFile);
-                System.out.println("File saved: " + outputFile);
-            } catch (IOException e) {
-                System.err.println("Error saving to file: " + e.getMessage());
-            } catch (IllegalArgumentException e) {
-                System.err.println("Bad filename: " + e.getMessage());
-            }
+            Maze maze = generator.generate(
+                algorithm,
+                width + 2,
+                height + 2,
+                !isRandomPassageType,
+                cutWalls
+            );
+            String result = renderer.render(maze, null, isUnicode);
+            outputService.output(result, outputFile);
+        } catch (RuntimeException e) {
+            System.err.println(e.getMessage());
         }
     }
 }
