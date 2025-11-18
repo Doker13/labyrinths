@@ -21,7 +21,7 @@ public class SolveCommand implements Runnable {
             names = {"-a", "--algorithm"},
             required = true,
             description = "Solving algorithm (Available: AStar, Dijkstra, FordBellman)")
-    private String algorithm;
+    private SolverType algorithm;
 
     @Option(
             names = {"-f", "--file"},
@@ -86,8 +86,7 @@ public class SolveCommand implements Runnable {
         }
 
         try {
-            mazeSolver = SolverFactory.createSolver(
-                    SolverType.valueOf(algorithm.trim().toUpperCase()));
+            mazeSolver = SolverFactory.createSolver(algorithm);
         } catch (IllegalArgumentException e) {
             System.err.println("Invalid algorithm: " + algorithm + " (Available: AStar, Dijkstra, FordBellman)");
             return;

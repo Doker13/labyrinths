@@ -18,7 +18,7 @@ public class GenerateCommand implements Runnable {
             names = {"-a", "--algorithm"},
             required = true,
             description = "Generation algorithm (Available: DFS, Prim, HuntKill)")
-    private String algorithm;
+    private GeneratorType algorithm;
 
     @Option(
             names = {"-w", "--width"},
@@ -60,8 +60,7 @@ public class GenerateCommand implements Runnable {
         String mazeString;
 
         try {
-            mazeGenerator = GeneratorFactory.createGenerator(
-                    GeneratorType.valueOf(algorithm.trim().toUpperCase()), !isRandomPassageType);
+            mazeGenerator = GeneratorFactory.createGenerator(algorithm, !isRandomPassageType);
         } catch (IllegalArgumentException e) {
             System.err.println("Invalid algorithm: " + algorithm + " (Available: DFS, Prim, HuntKill)");
             return;
