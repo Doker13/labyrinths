@@ -18,19 +18,6 @@ import java.util.Optional;
 public abstract class AbstractSolver implements Solver {
 
     /**
-     * Проверяет, находится ли заданная клетка в пределах лабиринта.
-     *
-     * @param maze лабиринт
-     * @param cell проверяемая клетка
-     * @return {@code true}, если клетка в пределах лабиринта, иначе {@code false}
-     */
-    protected boolean isInBounds(Maze maze, Point cell) {
-        int x = cell.x();
-        int y = cell.y();
-        return x >= 0 && x < maze.getHeight() && y >= 0 && y < maze.getWidth();
-    }
-
-    /**
      * Возвращает список соседних клеток для заданной клетки, которые находятся в пределах лабиринта и не являются
      * стенами.
      *
@@ -46,7 +33,7 @@ public abstract class AbstractSolver implements Solver {
         Point[] possible = {new Point(x - 1, y), new Point(x + 1, y), new Point(x, y - 1), new Point(x, y + 1)};
 
         for (Point p : possible) {
-            if (isInBounds(maze, p) && maze.getCell(p.x(), p.y()) != CellType.WALL) {
+            if (maze.isInBounds(p) && maze.getCell(p.x(), p.y()) != CellType.WALL) {
                 neighbors.add(p);
             }
         }
@@ -86,7 +73,7 @@ public abstract class AbstractSolver implements Solver {
      * @throws IllegalArgumentException если хотя бы одна из точек выходит за пределы лабиринта
      */
     protected void validatePoints(Maze maze, Point start, Point end) {
-        if (!isInBounds(maze, start) || !isInBounds(maze, end)) {
+        if (!maze.isInBounds(start) || !maze.isInBounds(end)) {
             throw new IllegalArgumentException("Start or end point is out of bounds");
         }
     }

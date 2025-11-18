@@ -79,16 +79,16 @@ public abstract class AbstractGenerator implements Generator {
      * @param secondCell вторая клетка прохода
      */
     protected void createPassage(Maze maze, Point firstCell, Point secondCell) {
-        if (isInBounds(maze, firstCell)) {
+        if (maze.isInBounds(firstCell)) {
             maze.setCell(firstCell.x(), firstCell.y(), getPassageType());
         }
-        if (isInBounds(maze, secondCell)) {
+        if (maze.isInBounds(secondCell)) {
             maze.setCell(secondCell.x(), secondCell.y(), getPassageType());
         }
         int midX = (firstCell.x() + secondCell.x()) / 2;
         int midY = (firstCell.y() + secondCell.y()) / 2;
         Point midCell = new Point(midX, midY);
-        if (isInBounds(maze, midCell)) {
+        if (maze.isInBounds(midCell)) {
             maze.setCell(midX, midY, getPassageType());
         }
     }
@@ -143,19 +143,6 @@ public abstract class AbstractGenerator implements Generator {
             }
         }
         return neighbors;
-    }
-
-    /**
-     * Проверяет, находится ли заданная клетка в пределах лабиринта.
-     *
-     * @param maze лабиринт
-     * @param cell проверяемая клетка
-     * @return {@code true}, если клетка в пределах лабиринта, иначе {@code false}
-     */
-    protected boolean isInBounds(Maze maze, Point cell) {
-        int x = cell.x();
-        int y = cell.y();
-        return x > 0 && x < maze.getHeight() - 1 && y > 0 && y < maze.getWidth() - 1;
     }
 
     /**
