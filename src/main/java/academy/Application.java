@@ -1,62 +1,33 @@
 package academy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import academy.command.GenerateCommand;
+import academy.command.SolveCommand;
 import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
+@CommandLine.Command(
+        name = "maze-app",
+        version = "1.0",
+        mixinStandardHelpOptions = true,
+        description = "Maze generator and solver CLI application.",
+        subcommands = {GenerateCommand.class, SolveCommand.class})
 public class Application implements Runnable {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
-    private static final ObjectReader YAML_READER =
-            new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
-
-    @Option(
-            names = {"-s", "--font-size"},
-            description = "Font size")
-    int fontSize;
-
-    @Parameters(
-            paramLabel = "<word>",
-            defaultValue = "Hello, picocli",
-            description = "Words to be translated into ASCII art.")
-    private String[] words;
-
-    @Option(
-            names = {"-c", "--config"},
-            description = "Path to JSON config file")
-    private File configPath;
 
     public static void main(String[] args) {
-        int exitCode = new CommandLine(new Application()).execute(args);
-        System.exit(exitCode);
+        CommandLine cmd = new CommandLine(new Application());
+        cmd.setCaseInsensitiveEnumValuesAllowed(true);
+
+        int exit = cmd.execute(args);
+        System.exit(exit);
     }
 
     @Override
     public void run() {
-        var config = loadConfig();
-        LOGGER.atInfo().addKeyValue("config", config).log("Config content");
-
-        // ... logic
-    }
-
-    private AppConfig loadConfig() {
-        // fill with cli options
-        if (configPath == null) return new AppConfig(fontSize, words);
-
-        // use config file if provided
-        try {
-            return YAML_READER.readValue(configPath, AppConfig.class);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        System.out.print(
+                """
+            Use one of the subcommands:
+            generate - to generate maze
+            solve - to solve maze
+            Use the --help flag to see a description of the command and parameters
+            """);
     }
 }

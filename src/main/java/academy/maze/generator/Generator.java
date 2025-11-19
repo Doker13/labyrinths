@@ -1,6 +1,6 @@
-package academy.maze;
+package academy.maze.generator;
 
-import academy.maze.dto.Maze;
+import academy.maze.model.Maze;
 
 /** Генератор лабиринта */
 public interface Generator {
@@ -11,7 +11,6 @@ public interface Generator {
      * @param width ширина лабиринта.
      * @param height высота лабиринта.
      * @return лабиринт
-     * @throws IllegalArgumentException если невозможно сгенерировать лабиринт.
      */
     Maze generate(int width, int height);
 }

@@ -1,1 +1,13 @@
-Invalid point format: 11, expected format: x,y
+Invalid value for option '--start': cannot convert '11' to Point (java.lang.IllegalArgumentException: Invalid coordinate format. Expected: x,y)
+Usage: maze-app solve [-u] -a=<algorithm> -e=<end> -f=<inputFile>
+                      [-o=<outputFile>] -s=<start>
+Solve a maze with specified algorithm and points.
+  -a, --algorithm=<algorithm>
+                           Solving algorithm (Available: AStar, Dijkstra,
+                             FordBellman)
+  -e, --end=<end>          End coordinates
+  -f, --file=<inputFile>   Path to maze file
+  -o, --output=<outputFile>
+                           Output file for solved maze
+  -s, --start=<start>      Start coordinates
+  -u, --unicode            Print or save output in Unicode symbols

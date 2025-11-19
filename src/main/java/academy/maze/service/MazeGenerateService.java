@@ -1,0 +1,34 @@
+package academy.maze.service;
+
+import academy.maze.generator.Generator;
+import academy.maze.generator.GeneratorFactory;
+import academy.maze.generator.GeneratorType;
+import academy.maze.model.Maze;
+import academy.maze.util.MazeSizeValidator;
+import java.util.Random;
+
+public class MazeGenerateService {
+
+    public Maze generate(GeneratorType algorithm, int width, int height, boolean isOnlyRoadPassage, Integer cutWalls) {
+
+        Generator generator = GeneratorFactory.createGenerator(algorithm, isOnlyRoadPassage);
+
+        Maze maze;
+        try {
+            MazeSizeValidator.validateSize(width, height);
+            maze = generator.generate(width + 2, height + 2);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to generate maze: " + e.getMessage());
+        }
+
+        if (cutWalls != null) {
+            try {
+                maze.cutRandomWalls(new Random(), cutWalls);
+            } catch (IllegalStateException e) {
+                System.err.println("Unable to cut walls: " + e.getMessage());
+            }
+        }
+
+        return maze;
+    }
+}
