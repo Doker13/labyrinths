@@ -135,18 +135,6 @@ public final class Maze {
     }
 
     /**
-     * Проверяет, находится ли заданная клетка в пределах лабиринта.
-     *
-     * @param cell проверяемая клетка
-     * @return {@code true}, если клетка в пределах лабиринта, иначе {@code false}
-     */
-    public boolean isInBounds(Point cell) {
-        int x = cell.x();
-        int y = cell.y();
-        return x > 0 && x < this.getHeight() - 1 && y > 0 && y < this.getWidth() - 1;
-    }
-
-    /**
      * Возвращает ячейку по заданным координатам.
      *
      * @param row строка ячейки

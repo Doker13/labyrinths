@@ -27,8 +27,6 @@ public class DijkstraSolver extends AbstractSolver {
      * @return путь, если он найден, иначе {@code Optional.empty()}
      */
     public Optional<Path> solve(Maze maze, Point start, Point end) {
-        start = swapCoordinates(start);
-        end = swapCoordinates(end);
         validatePoints(maze, start, end);
 
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(Node::cost));

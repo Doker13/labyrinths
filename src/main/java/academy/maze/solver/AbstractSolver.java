@@ -33,7 +33,8 @@ public abstract class AbstractSolver implements Solver {
         Point[] possible = {new Point(x - 1, y), new Point(x + 1, y), new Point(x, y - 1), new Point(x, y + 1)};
 
         for (Point p : possible) {
-            if (maze.isInBounds(p) && maze.getCell(p.x(), p.y()) != CellType.WALL) {
+            if (p.x() >= 0 && p.x() < maze.getWidth() && p.y() >= 0 && p.y() < maze.getHeight()
+                && maze.getCell(p.y(), p.x()) != CellType.WALL) {
                 neighbors.add(p);
             }
         }
@@ -49,7 +50,7 @@ public abstract class AbstractSolver implements Solver {
      * @return вес клетки
      */
     protected int getCellWeight(Maze maze, Point cell) {
-        return maze.getCell(cell.x(), cell.y()).getWeight();
+        return maze.getCell(cell.y(), cell.x()).getWeight();
     }
 
     /**
@@ -61,7 +62,7 @@ public abstract class AbstractSolver implements Solver {
      * @throws IllegalArgumentException если хотя бы одна из точек выходит за пределы лабиринта
      */
     protected void validatePoints(Maze maze, Point start, Point end) {
-        if (!maze.isInBounds(start) || !maze.isInBounds(end)) {
+        if (!isInBounds(maze, start) || !isInBounds(maze, end)) {
             throw new IllegalArgumentException("Start or end point is out of bounds");
         }
     }
@@ -99,8 +100,8 @@ public abstract class AbstractSolver implements Solver {
      */
     protected void markPath(Maze maze, Path path) {
         for (Point p : path.points()) {
-            if (maze.getCell(p.x(), p.y()) != CellType.WALL) {
-                maze.setCell(p.x(), p.y(), CellType.ROAD);
+            if (maze.getCell(p.y(), p.x()) != CellType.WALL) {
+                maze.setCell(p.y(), p.x(), CellType.ROAD);
             }
         }
     }
@@ -136,9 +137,9 @@ public abstract class AbstractSolver implements Solver {
      */
     protected List<Point> getAllAccessibleCells(Maze maze) {
         List<Point> cells = new ArrayList<>();
-        for (int x = 0; x < maze.getHeight(); x++) {
-            for (int y = 0; y < maze.getWidth(); y++) {
-                if (maze.getCell(x, y) != CellType.WALL) {
+        for (int x = 0; x < maze.getWidth(); x++) {
+            for (int y = 0; y < maze.getHeight(); y++) {
+                if (maze.getCell(y, x) != CellType.WALL) {
                     cells.add(new Point(x, y));
                 }
             }
@@ -147,12 +148,15 @@ public abstract class AbstractSolver implements Solver {
     }
 
     /**
-     * Инвертирует координаты.
+     * Проверяет, находится ли заданная клетка в пределах лабиринта.
      *
-     * @param point точка
-     * @return точка с инвертированными коородинатами
+     * @param maze лабиринт
+     * @param cell проверяемая клетка
+     * @return {@code true}, если клетка в пределах лабиринта, иначе {@code false}
      */
-    protected Point swapCoordinates(Point point) {
-        return new Point(point.y(), point.x());
+    public boolean isInBounds(Maze maze, Point cell) {
+        int x = cell.x();
+        int y = cell.y();
+        return x > 0 && x < maze.getWidth() - 1 && y > 0 && y < maze.getHeight() - 1;
     }
 }

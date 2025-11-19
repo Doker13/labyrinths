@@ -98,7 +98,7 @@ public class PrimGenerator extends AbstractGenerator {
      * @return {@code true}, если соединение допустимо, иначе {@code false}
      */
     private boolean isValidConnection(Maze maze, boolean[][] visited, Point a, Point b) {
-        return maze.isInBounds(a) && maze.isInBounds(b) && (visited[a.x()][a.y()] ^ visited[b.x()][b.y()]);
+        return isInBounds(maze, a) && isInBounds(maze, b) && (visited[a.x()][a.y()] ^ visited[b.x()][b.y()]);
     }
 
     /**

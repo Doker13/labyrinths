@@ -52,7 +52,7 @@ public class HuntKillGenerator extends AbstractGenerator {
         Point current = start;
         while (true) {
             List<Point> unvisitedNeighbors = getUnvisitedNeighbors(maze, current, visited);
-            unvisitedNeighbors.removeIf(p -> !maze.isInBounds(p));
+            unvisitedNeighbors.removeIf(p -> !isInBounds(maze, p));
             if (unvisitedNeighbors.isEmpty()) {
                 return current;
             }
@@ -75,9 +75,9 @@ public class HuntKillGenerator extends AbstractGenerator {
         for (int x = 1; x < maze.getHeight(); x += 2) {
             for (int y = 1; y < maze.getWidth(); y += 2) {
                 Point cell = new Point(x, y);
-                if (!visited[x][y] && maze.isInBounds(cell)) {
+                if (!visited[x][y] && isInBounds(maze, cell)) {
                     List<Point> visitedNeighbors = getVisitedNeighbors(maze, cell, visited);
-                    visitedNeighbors.removeIf(p -> !maze.isInBounds(p));
+                    visitedNeighbors.removeIf(p -> !isInBounds(maze, p));
                     if (!visitedNeighbors.isEmpty()) {
                         Point neighbor = getRandomNeighbor(visitedNeighbors);
                         createPassage(maze, cell, neighbor);

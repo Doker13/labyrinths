@@ -27,8 +27,6 @@ public class AStarSolver extends AbstractSolver {
      * @return путь, если он найден, иначе {@code Optional.empty()}
      */
     public Optional<Path> solve(Maze maze, Point start, Point end) {
-        start = swapCoordinates(start);
-        end = swapCoordinates(end);
         validatePoints(maze, start, end);
 
         PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt(Node::cost));
@@ -119,6 +117,6 @@ public class AStarSolver extends AbstractSolver {
      * @return эвристическое расстояние между клетками
      */
     public double heuristic(Point a, Point b) {
-        return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
+        return Math.abs(a.y() - b.y()) + Math.abs(a.x() - b.x());
     }
 }

@@ -50,7 +50,7 @@ class MazeAdapterTest {
 
         Deque<Point> pathPoints = new ArrayDeque<>();
         pathPoints.add(new Point(1, 1));
-        pathPoints.add(new Point(1, 2));
+        pathPoints.add(new Point(2, 1));
 
         Path path = new Path(pathPoints);
         String ascii = MazeAdapter.mazeToAscii(maze, path);
@@ -68,7 +68,7 @@ class MazeAdapterTest {
 
         Deque<Point> pathPoints = new ArrayDeque<>();
         pathPoints.add(new Point(1, 1));
-        pathPoints.add(new Point(1, 2));
+        pathPoints.add(new Point(2, 1));
 
         Path path = new Path(pathPoints);
         String unicode = MazeAdapter.mazeToUnicode(maze, path);
