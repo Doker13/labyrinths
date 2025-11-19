@@ -167,9 +167,9 @@ public class MazeAdapter {
      */
     public static Maze toMaze(String str) {
         if (str.contains("#") && !str.contains("█")) {
-            return MazeAdapter.asciiToMaze(str);
+            return asciiToMaze(str);
         } else {
-            return MazeAdapter.unicodeToMaze(str);
+            return unicodeToMaze(str);
         }
     }
 
