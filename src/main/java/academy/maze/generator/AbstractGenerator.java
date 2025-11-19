@@ -94,9 +94,9 @@ public abstract class AbstractGenerator implements Generator {
     /**
      * Возвращает список соседних клеток для заданной клетки в зависимости от требуемого состояния посещения.
      *
-     * @param maze        лабиринт
-     * @param cell        текущая клетка
-     * @param visited     массив посещенных клеток
+     * @param maze лабиринт
+     * @param cell текущая клетка
+     * @param visited массив посещенных клеток
      * @param visitedOnly если true — только посещенные, если false — только непосещенные
      * @return список соседей с нужным состоянием
      */
@@ -111,14 +111,12 @@ public abstract class AbstractGenerator implements Generator {
             int nx = x + d[0];
             int ny = y + d[1];
 
-            if (nx > 0 && nx < height - 1 && ny > 0 && ny < width - 1
-                && visited[nx][ny] == visitedOnly) {
+            if (nx > 0 && nx < height - 1 && ny > 0 && ny < width - 1 && visited[nx][ny] == visitedOnly) {
                 neighbors.add(new Point(nx, ny));
             }
         }
         return neighbors;
     }
-
 
     /**
      * Возвращает список непосещенных соседних клеток для заданной клетки.

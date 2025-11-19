@@ -120,7 +120,7 @@ public class MazeAdapter {
      * @return строковое представление лабиринта с путём
      */
     private static String getStringFromMazeWithPath(
-        Maze maze, Path path, char wallChar, char roadChar, char swampChar, char coinChar) {
+            Maze maze, Path path, char wallChar, char roadChar, char swampChar, char coinChar) {
         char[][] grid = getGridFromMaze(maze, wallChar, roadChar, swampChar, coinChar);
 
         if (path == null || path.points().isEmpty()) return matrixToString(grid);
@@ -207,14 +207,14 @@ public class MazeAdapter {
      * @return лабиринт, полученный из строки
      */
     private static Maze getMazeFromString(
-        String str,
-        char wallChar,
-        char roadChar,
-        char swampChar,
-        char coinChar,
-        char pathChar,
-        char pathBeginChar,
-        char pathEndChar) {
+            String str,
+            char wallChar,
+            char roadChar,
+            char swampChar,
+            char coinChar,
+            char pathChar,
+            char pathBeginChar,
+            char pathEndChar) {
         String[] rows = str.strip().split(System.lineSeparator());
         int height = rows.length;
         int width = rows[0].length();

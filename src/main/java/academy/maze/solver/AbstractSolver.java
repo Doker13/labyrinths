@@ -33,8 +33,11 @@ public abstract class AbstractSolver implements Solver {
         Point[] possible = {new Point(x - 1, y), new Point(x + 1, y), new Point(x, y - 1), new Point(x, y + 1)};
 
         for (Point p : possible) {
-            if (p.x() >= 0 && p.x() < maze.getWidth() && p.y() >= 0 && p.y() < maze.getHeight()
-                && maze.getCell(p.y(), p.x()) != CellType.WALL) {
+            if (p.x() >= 0
+                    && p.x() < maze.getWidth()
+                    && p.y() >= 0
+                    && p.y() < maze.getHeight()
+                    && maze.getCell(p.y(), p.x()) != CellType.WALL) {
                 neighbors.add(p);
             }
         }
